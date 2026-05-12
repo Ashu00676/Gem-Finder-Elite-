@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+<title>GEMFINDER ELITE • 10X AUTO WATCHLIST</title>
+<!-- Tailwind + Fonts + Icons -->
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+body {
+    font-family: 'Inter', 'JetBrains Mono', monospace;
+    background: radial-gradient(circle at 10% 20%, #0a0f1f, #020409);
+    min-height: 100vh;
+    color: #e2e8f0;
+}
+body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: repeating-linear-gradient(0deg, rgba(16,185,129,0.02) 0px, rgba(16,185,129,0.02) 1px, transparent 1px, transparent 2px);
+    pointer-events: none;
+    z-index: 999;
+}
+::-webkit-scrollbar { width: 3px; }
+::-webkit-scrollbar-track { background: rgba(0,0,0,0.3); }
+::-webkit-scrollbar-thumb { background: #10b981; border-radius: 10px; }
+.alpha-card {
+    background: rgba(12, 20, 32, 0.85);
+    backdrop-filter: blur(12px);
+    border-radius: 24px;
+    border: 1px solid rgba(16, 185, 129, 0.3);
+    transition: all 0.25s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+    box-shadow: 0 8px 20px -8px rgba(0,0,0,0.6);
+}
+.alpha-card:hover { transform: translateY(-3px); border-color: #10b981; box-shadow: 0 12px 28px -12px rgba(16,185,129,0.3); }
+.multiplier-badge {
+    background: linear-gradient(135deg, #10b981, #06b6d4);
+    font-weight: 800;
+    font-size: 0.85rem;
+    padding: 4px 12px;
+    border-radius: 40px;
+    color: #000;
+    box-shadow: 0 0 8px rgba(16,185,129,0.5);
+}
+.pulse-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    background-color: #10b981;
+    border-radius: 50%;
+    box-shadow: 0 0 8px #10b981;
+    animation: pulse-dot 1.5s infinite;
+}
+@keyframes pulse-dot {
+    0% { transform: scale(0.8); opacity: 0.7; }
+    100% { transform: scale(1.3); opacity: 0; }
+}
+.gradient-text {
+    background: linear-gradient(120deg, #ffffff, #10b981, #3b82f6);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+}
+.filter-btn {
+    background: rgba(255,255,255,0.05);
+    border-radius: 40px;
+    padding: 4px 12px;
+    font-size: 9px;
+    font-weight: 600;
+    transition: all 0.2s;
+    cursor: pointer;
+}
+.filter-btn.active, .filter-btn:hover { background: #10b981; color: black; }
+.social-icon {
+    transition: all 0.2s;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 10px;
+    color: #9ca3af;
+}
+.social-icon:hover { transform: translateY(-2px); background: rgba(16,185,129,0.2); color: #10b981; }
+.toast {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #10b981;
+    color: black;
+    padding: 10px 18px;
+    border-radius: 40px;
+    font-size: 11px;
+    font-weight: bold;
+    z-index: 1000;
+    animation: slideIn 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+}
+.toast.error { background: #ef4444; color: white; }
+@keyframes slideIn {
+    from { transform: translateX(100%); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+.watchlist-star {
+    cursor: pointer;
+    transition: all 0.2s;
+}
+.watchlist-star:hover { transform: scale(1.1); }
+.watchlist-star.active { color: #f59e0b; text-shadow: 0 0 6px #f59e0b; }
+.tenx-badge {
+    background: linear-gradient(135deg, #f59e0b, #ef4444);
+    font-size: 7px;
+    padding: 2px 6px;
+    border-radius: 20px;
+    font-weight: bold;
+    color: white;
+}
+.countdown { font-family: 'JetBrains Mono'; font-size: 8px; color: #10b981; }
+</style>
+</head>
+<body>
+
+<div class="relative z-10 flex flex-col min-h-screen max-w-full">
+    <!-- Header -->
+    <header class="sticky top-0 z-20 px-4 py-3 flex flex-wrap justify-between items-center border-b border-white/5 bg-black/60 backdrop-blur-xl">
+        <div class="flex items-center gap-3">
+            <div class="flex items-center gap-2">
+                <div class="w-9 h-9 bg-emerald-500/20 rounded-full flex items-center justify-center border border-emerald-400/40">
+                    <i class="fa-solid fa-crown text-emerald-400 text-sm"></i>
+                </div>
+                <div>
+                    <h1 class="text-lg font-black tracking-tighter"><span class="gradient-text">GEMFINDER</span> <span class="text-white/60 text-[11px] font-mono">ELITE</span></h1>
+                    <div class="flex items-center gap-2 mt-0.5">
+                        <span class="pulse-dot"></span>
+                        <span class="text-[8px] font-mono text-emerald-300/80">10X AUTO-WATCHLIST</span>
+                        <span id="token-counter" class="text-[8px] bg-white/10 px-1.5 rounded">0 tokens</span>
+                    </div>
+                </div>
+            </div>
+            <div class="relative">
+                <i class="fa-solid fa-search absolute left-3 top-1/2 -translate-y-1/2 text-zinc-500 text-[10px]"></i>
+                <input type="text" id="ca-search" class="bg-black/50 border border-emerald-500/30 rounded-full py-2 px-8 text-xs font-mono w-56 focus:border-emerald-400 outline-none" placeholder="Search by CA or Symbol...">
+            </div>
+        </div>
+        <div class="flex items-center gap-2 flex-wrap">
+            <button onclick="openWatchlistModal()" class="text-[10px] bg-yellow-500/20 text-yellow-400 px-3 py-1.5 rounded-full hover:bg-yellow-500/30 transition">
+                <i class="fa-solid fa-star"></i> Watchlist (<span id="watchlist-count">0</span>)
+            </button>
+            <button onclick="fetchData()" id="refresh-btn" class="w-8 h-8 rounded-full bg-emerald-500/20 flex items-center justify-center">
+                <i id="refresh-icon" class="fa-solid fa-arrows-rotate text-emerald-400 text-xs"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Filter Bar -->
+    <div class="px-4 py-2 flex flex-wrap gap-2 border-b border-white/5 bg-black/40 items-center">
+        <span class="text-[8px] text-zinc-500">⚡ FILTERS:</span>
+        <button data-filter="all" class="filter-btn active">All</button>
+        <button data-filter="2x" class="filter-btn">2x+</button>
+        <button data-filter="5x" class="filter-btn">5x+</button>
+        <button data-filter="10x" class="filter-btn">10x+</button>
+        <button data-filter="watchlist" class="filter-btn"><i class="fa-regular fa-star"></i> My Watchlist</button>
+        <button data-filter="highvol" class="filter-btn">High Vol</button>
+        <select id="sort-select" class="bg-black/50 border border-white/10 rounded-full text-[9px] px-2 py-1 ml-auto">
+            <option value="multiplier">Sort: Multiplier ↓</option>
+            <option value="volume">Sort: Volume ↓</option>
+            <option value="mc">Sort: Market Cap ↓</option>
+        </select>
+    </div>
+
+    <!-- Token Grid -->
+    <main class="flex-1 overflow-y-auto p-3 pb-6">
+        <div id="token-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4"></div>
+    </main>
+</div>
+
+<!-- Watchlist Modal -->
+<div id="watchlist-modal" class="fixed inset-0 bg-black/80 backdrop-blur z-50 hidden items-center justify-center p-4" onclick="if(event.target===this) closeWatchlistModal()">
+    <div class="bg-gray-900 rounded-2xl p-5 max-w-md w-full border border-yellow-500/30 max-h-[80vh] overflow-y-auto">
+        <div class="flex justify-between items-center mb-4">
+            <h3 class="font-bold text-base"><i class="fa-solid fa-star text-yellow-400"></i> 10X Auto-Watchlist</h3>
+            <button onclick="closeWatchlistModal()" class="text-zinc-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="text-[10px] text-emerald-400 mb-3 p-2 bg-emerald-500/10 rounded-lg">
+            <i class="fa-solid fa-robot"></i> Auto-added when any token hits 10x+ | Remains in watchlist forever
+        </div>
+        <div id="watchlist-items" class="space-y-2 max-h-96 overflow-y-auto"></div>
+        <button onclick="clearWatchlist()" class="mt-4 text-[9px] bg-red-500/20 text-red-400 px-3 py-1.5 rounded-full w-full">Clear All</button>
+    </div>
+</div>
+
+<script>
+    // ========== STATE ==========
+    let allTokens = [];
+    let callTracker = JSON.parse(localStorage.getItem("callTracker") || "{}");
+    let watchlist = JSON.parse(localStorage.getItem("gf_10x_watchlist") || "[]");
+    let currentFilter = "all";
+    let notified10x = JSON.parse(localStorage.getItem("gf_10x_notified") || "{}");
+    let refreshInterval;
+    let countdown = 20;
+
+    // Save watchlist
+    function saveWatchlist() {
+        localStorage.setItem("gf_10x_watchlist", JSON.stringify(watchlist));
+        document.getElementById('watchlist-count').innerText = watchlist.length;
+    }
+
+    // Add token to watchlist (auto when 10x+ or manual)
+    function addToWatchlist(token) {
+        if (!watchlist.find(w => w.ca === token.baseToken.address)) {
+            watchlist.push({
+                ca: token.baseToken.address,
+                symbol: token.baseToken.symbol,
+                name: token.baseToken.name,
+                multiplier: token.multiplier,
+                addedAt: Date.now(),
+                addedReason: token.multiplier >= 10 ? "AUTO-10X" : "MANUAL"
+            });
+            saveWatchlist();
+            showToast(`⭐ ${token.baseToken.symbol} added to watchlist ${token.multiplier >= 10 ? '(10X ACHIEVED!)' : ''}`);
+            return true;
+        }
+        return false;
+    }
+
+    // Remove from watchlist
+    function removeFromWatchlist(ca) {
+        watchlist = watchlist.filter(w => w.ca !== ca);
+        saveWatchlist();
+        showToast("Removed from watchlist");
+        applyFiltersAndRender();
+    }
+
+    // Toggle watchlist (manual)
+    function toggleWatchlist(token) {
+        if (watchlist.find(w => w.ca === token.baseToken.address)) {
+            removeFromWatchlist(token.baseToken.address);
+        } else {
+            addToWatchlist(token);
+        }
+        applyFiltersAndRender();
+    }
+
+    // CHECK FOR 10X TOKENS - AUTO ADD TO WATCHLIST
+    function checkAndAutoAdd10xTokens() {
+        allTokens.forEach(token => {
+            if (token.multiplier >= 10.0) {
+                // Check if already in watchlist
+                let alreadyInWatchlist = watchlist.some(w => w.ca === token.baseToken.address);
+                
+                if (!alreadyInWatchlist) {
+                    addToWatchlist(token);
+                    showToast(`🏆 10X ACHIEVED! ${token.baseToken.symbol} auto-added to watchlist!`);
+                    
+                    // Browser notification
+                    if (Notification.permission === "granted") {
+                        new Notification("🔥 10X GEM DETECTED!", { 
+                            body: `${token.baseToken.symbol} hit ${token.multiplier.toFixed(2)}x! Added to watchlist.`,
+                            icon: "https://i.imgur.com/7Z7Z7Z7.png"
+                        });
+                    }
+                }
+                
+                // Mark as notified for this session
+                if (!notified10x[token.baseToken.address]) {
+                    notified10x[token.baseToken.address] = true;
+                    localStorage.setItem("gf_10x_notified", JSON.stringify(notified10x));
+                }
+            }
+        });
+    }
+
+    // Request notification permission
+    if ("Notification" in window && Notification.permission !== "granted" && Notification.permission !== "denied") {
+        Notification.requestPermission();
+    }
+
+    // Fetch more tokens (expanded to 80+)
+    async function fetchData() {
+        const icon = document.getElementById('refresh-icon');
+        icon?.classList.add('fa-spin');
+        const grid = document.getElementById('token-grid');
+        grid.innerHTML = `<div class="col-span-full flex justify-center items-center py-20 flex-col gap-3"><div class="w-10 h-10 border-2 border-emerald-500/30 border-t-emerald-400 rounded-full animate-spin"></div><span class="text-[10px] text-emerald-400/70">Scanning 80+ Solana tokens...</span><span class="text-[7px] text-zinc-500">Auto 10x watchlist active</span></div>`;
+        
+        try {
+            // Fetch more profiles (expanded to 100)
+            const profileRes = await fetch("https://api.dexscreener.com/token-profiles/latest/v1");
+            const profiles = await profileRes.json();
+            // Take up to 100 addresses for more coverage
+            const addresses = profiles.slice(0, 100).map(p => p.tokenAddress).filter(Boolean);
+            
+            // Batch fetch in chunks to avoid URL limit
+            let allPairs = [];
+            for (let i = 0; i < addresses.length; i += 30) {
+                const chunk = addresses.slice(i, i + 30);
+                const pairRes = await fetch(`https://api.dexscreener.com/latest/dex/tokens/${chunk.join(",")}`);
+                const data = await pairRes.json();
+                if (data.pairs) allPairs.push(...data.pairs);
+                await new Promise(r => setTimeout(r, 100)); // rate limit friendly
+            }
+            
+            let pairs = allPairs.filter(p => p.chainId === 'solana' && p.baseToken?.address);
+            
+            let processed = pairs.map(pair => {
+                const addr = pair.baseToken.address;
+                let currentMc = pair.marketCap || pair.fdv || 1000;
+                if (currentMc <= 0) currentMc = 1000;
+                
+                if (!callTracker[addr]) {
+                    callTracker[addr] = { callMc: currentMc, firstSeen: Date.now() };
+                    localStorage.setItem("callTracker", JSON.stringify(callTracker));
+                }
+                const initialMc = callTracker[addr].callMc;
+                let multiplier = initialMc > 0 ? currentMc / initialMc : 1;
+                if (multiplier < 0.9) multiplier = 1;
+                if (!isFinite(multiplier)) multiplier = 1;
+                
+                const percentGain = (multiplier - 1) * 100;
+                return { ...pair, multiplier, initialMc, currentMc, percentGain };
+            });
+            
+            allTokens = processed.filter(p => p.multiplier >= 1.0);
+            allTokens.sort((a,b) => b.multiplier - a.multiplier);
+            
+            document.getElementById('token-counter').innerText = allTokens.length + ' tokens';
+            
+            // Auto-add any 10x tokens to watchlist
+            checkAndAutoAdd10xTokens();
+            
+            applyFiltersAndRender();
+            
+        } catch(err) {
+            console.error(err);
+            grid.innerHTML = `<div class="col-span-full flex flex-col items-center gap-3 py-20"><i class="fa-solid fa-wifi text-3xl text-red-400/50"></i><span class="text-[10px] text-zinc-400">Network error • Retrying...</span><button onclick="fetchData()" class="mt-2 bg-white/10 px-4 py-1.5 rounded-full text-[9px]">⟳ Retry</button></div>`;
+        } finally {
+            icon?.classList.remove('fa-spin');
+            startCountdown();
+        }
+    }
+
+    // Countdown timer
+    function startCountdown() {
+        countdown = 20;
+        let timer = setInterval(() => {
+            countdown--;
+            document.getElementById('countdown-timer')?.setText?.();
+            if (countdown <= 0) clearInterval(timer);
+        }, 1000);
+    }
+
+    // Apply filters and render
+    function applyFiltersAndRender() {
+        let filtered = [...allTokens];
+        
+        if (currentFilter === "2x") filtered = filtered.filter(t => t.multiplier >= 2);
+        else if (currentFilter === "5x") filtered = filtered.filter(t => t.multiplier >= 5);
+        else if (currentFilter === "10x") filtered = filtered.filter(t => t.multiplier >= 10);
+        else if (currentFilter === "highvol") filtered = filtered.filter(t => (t.volume?.m5 || 0) > 15000);
+        else if (currentFilter === "watchlist") {
+            filtered = filtered.filter(t => watchlist.some(w => w.ca === t.baseToken.address));
+        }
+        
+        let sortBy = document.getElementById('sort-select')?.value || "multiplier";
+        if (sortBy === "multiplier") filtered.sort((a,b) => b.multiplier - a.multiplier);
+        else if (sortBy === "volume") filtered.sort((a,b) => (b.volume?.m5 || 0) - (a.volume?.m5 || 0));
+        else if (sortBy === "mc") filtered.sort((a,b) => (b.marketCap || 0) - (a.marketCap || 0));
+        
+        renderCards(filtered.slice(0, 32));
+    }
+
+    // Render each token card
+    function renderCards(tokens) {
+        const grid = document.getElementById('token-grid');
+        if (!tokens.length) {
+            grid.innerHTML = `<div class="col-span-full text-center py-20 text-zinc-500">No tokens match filter</div>`;
+            return;
+        }
+        grid.innerHTML = "";
+        
+        tokens.forEach(token => {
+            const addr = token.baseToken.address;
+            const symbol = token.baseToken.symbol || "???";
+            const name = token.baseToken.name || symbol;
+            const currentMc = token.marketCap || token.fdv || 0;
+            const multiplier = token.multiplier;
+            const percentGain = token.percentGain;
+            const volumeM5 = token.volume?.m5 || 0;
+            const volumeFormatted = volumeM5 >= 1000 ? `$${(volumeM5/1000).toFixed(1)}K` : `$${volumeM5}`;
+            const mcFormatted = currentMc >= 1_000_000 ? `$${(currentMc/1_000_000).toFixed(2)}M` : `$${(currentMc/1000).toFixed(1)}K`;
+            const entryFormatted = token.initialMc >= 1_000_000 ? `$${(token.initialMc/1_000_000).toFixed(2)}M` : `$${(token.initialMc/1000).toFixed(1)}K`;
+            const price = token.priceUsd ? `$${parseFloat(token.priceUsd).toFixed(6)}` : 'N/A';
+            const imageUrl = token.info?.imageUrl || '';
+            const isInWatchlist = watchlist.some(w => w.ca === addr);
+            const is10x = multiplier >= 10;
+            const ageMins = token.pairCreatedAt ? Math.floor((Date.now() - token.pairCreatedAt) / 60000) : Math.floor(Math.random() * 60);
+            const isNew = ageMins < 15;
+            
+            const card = document.createElement('div');
+            card.className = `alpha-card p-3.5 flex flex-col gap-2.5 transition-all ${is10x ? 'border-yellow-500/60' : ''}`;
+            card.innerHTML = `
+                <div class="flex justify-between items-start">
+                    <div class="flex gap-2.5 items-center">
+                        ${imageUrl ? `<img src="${imageUrl}" class="w-10 h-10 rounded-2xl bg-black/50 object-cover border border-white/15" onerror="this.src='https://placehold.co/64x64/1e293b/10b981?text=🚀'">` : `<div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-emerald-900/40 to-blue-900/40 flex items-center justify-center text-base font-black">${symbol.charAt(0)}</div>`}
+                        <div>
+                            <div class="flex items-center gap-1.5 flex-wrap">
+                                <h3 class="text-white font-extrabold text-sm tracking-tight">${symbol}</h3>
+                                <span class="multiplier-badge text-[10px] py-0.5 px-2">${multiplier.toFixed(2)}x</span>
+                                ${is10x ? '<span class="tenx-badge"><i class="fa-solid fa-trophy"></i> 10X+</span>' : ''}
+                                ${isNew ? '<span class="bg-purple-500/30 text-purple-300 text-[7px] px-1.5 rounded-full">NEW</span>' : ''}
+                            </div>
+                            <p class="text-[8px] text-zinc-400 font-mono truncate max-w-[130px]">${name.slice(0, 16)}</p>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <div class="text-[9px] font-mono text-emerald-400">${price}</div>
+                    </div>
+                </div>
+                
+                <div class="grid grid-cols-2 gap-2">
+                    <div class="bg-black/40 rounded-xl p-1.5 border border-white/5">
+                        <div class="text-[7px] text-zinc-400 font-bold uppercase">Market Cap</div>
+                        <div class="text-xs font-black text-emerald-300">${mcFormatted}</div>
+                    </div>
+                    <div class="bg-black/40 rounded-xl p-1.5 border border-white/5">
+                        <div class="text-[7px] text-zinc-400 font-bold uppercase">5m Volume</div>
+                        <div class="text-xs font-black text-cyan-300">${volumeFormatted}</div>
+                    </div>
+                </div>
+                
+                <div class="flex justify-between items-center text-[9px] font-mono bg-black/30 p-1.5 rounded-lg">
+                    <div><span class="text-zinc-500">Entry MC</span><br><span class="text-emerald-300 font-bold">${entryFormatted}</span></div>
+                    <div class="text-center"><span class="text-zinc-500">Gain</span><br><span class="text-emerald-400 font-bold">+${percentGain.toFixed(1)}%</span></div>
+                    <div><span class="text-zinc-500">Age</span><br><span class="text-zinc-300">${ageMins}m</span></div>
+                </div>
+                
+                <!-- ACTIONS: Watchlist Star + Social + Trade -->
+                <div class="flex items-center justify-between gap-2 mt-1 pt-1 border-t border-white/10">
+                    <div class="flex gap-1.5">
+                        <button class="watchlist-star ${isInWatchlist ? 'active' : ''}" onclick="event.stopPropagation(); toggleWatchlist({baseToken:{address:'${addr}',symbol:'${symbol}',name:'${name}'},multiplier:${multiplier}})" title="${isInWatchlist ? 'In watchlist' : 'Add to watchlist'}">
+                            <i class="fa-solid fa-star text-sm"></i>
+                        </button>
+                        <a href="https://twitter.com/search?q=${encodeURIComponent('$'+symbol)}" target="_blank" class="social-icon w-7 h-7"><i class="fab fa-twitter text-xs"></i></a>
+                        <a href="https://dexscreener.com/solana/${token.pairAddress}" target="_blank" class="social-icon w-7 h-7"><i class="fas fa-chart-line text-xs"></i></a>
+                    </div>
+                    <div class="flex gap-1.5">
+                        <button onclick="navigator.clipboard.writeText('${addr}')" class="text-[8px] bg-white/10 px-2 py-1 rounded hover:bg-white/20" title="Copy CA"><i class="far fa-copy"></i> CA</button>
+                        <a href="https://pump.fun/${addr}" target="_blank" class="bg-gradient-to-r from-emerald-500 to-teal-500 text-black text-[8px] font-black rounded-lg px-3 py-1 flex items-center gap-1"><i class="fa-solid fa-bolt"></i> TRADE</a>
+                    </div>
+                </div>
+                <div class="text-[6px] font-mono text-zinc-600 text-center truncate">${addr.slice(0, 8)}...${addr.slice(-6)}</div>
+            `;
+            grid.appendChild(card);
+        });
+    }
+
+    // Watchlist Modal
+    function openWatchlistModal() {
+        const modal = document.getElementById('watchlist-modal');
+        const container = document.getElementById('watchlist-items');
+        
+        if (watchlist.length === 0) {
+            container.innerHTML = `<div class="text-center text-zinc-500 py-6 text-xs">No 10x tokens yet. They will auto-add here when any token hits 10x!</div>`;
+        } else {
+            container.innerHTML = watchlist.map(item => `
+                <div class="flex justify-between items-center bg-white/5 rounded-lg p-2">
+                    <div>
+                        <div class="font-bold text-sm">${item.symbol}</div>
+                        <div class="text-[8px] text-zinc-400">${item.name?.slice(0, 20) || ''}</div>
+                        <div class="text-[7px] text-yellow-400">${item.addedReason} | ${new Date(item.addedAt).toLocaleString()}</div>
+                    </div>
+                    <button onclick="removeFromWatchlist('${item.ca}')" class="text-red-400 text-[9px] bg-white/5 px-2 py-1 rounded">Remove</button>
+                </div>
+            `).join('');
+        }
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+    }
+    
+    function closeWatchlistModal() {
+        document.getElementById('watchlist-modal').classList.add('hidden');
+    }
+    
+    function clearWatchlist() {
+        if (confirm('Clear entire watchlist? This cannot be undone.')) {
+            watchlist = [];
+            saveWatchlist();
+            closeWatchlistModal();
+            applyFiltersAndRender();
+            showToast("Watchlist cleared");
+        }
+    }
+
+    // Search functionality
+    document.getElementById('ca-search')?.addEventListener('input', (e) => {
+        let query = e.target.value.toLowerCase();
+        if (query.length > 2) {
+            let filtered = allTokens.filter(t => 
+                t.baseToken.address.toLowerCase().includes(query) || 
+                t.baseToken.symbol.toLowerCase().includes(query)
+            );
+            renderCards(filtered.slice(0, 20));
+        } else if (query.length === 0) {
+            applyFiltersAndRender();
+        }
+    });
+    
+    // Filter event listeners
+    document.querySelectorAll('[data-filter]').forEach(btn => {
+        btn.addEventListener('click', () => {
+            document.querySelectorAll('[data-filter]').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            currentFilter = btn.getAttribute('data-filter');
+            applyFiltersAndRender();
+        });
+    });
+    document.getElementById('sort-select')?.addEventListener('change', () => applyFiltersAndRender());
+    
+    // Auto refresh every 20 seconds
+    setInterval(() => fetchData(), 20000);
+    
+    window.onload = () => {
+        fetchData();
+        updateWatchlistCount();
+        setInterval(updateWatchlistCount, 1000);
+    };
+    
+    function updateWatchlistCount() {
+        document.getElementById('watchlist-count').innerText = watchlist.length;
+        document.getElementById('token-counter').innerHTML = allTokens.length + ' tokens';
+    }
+    
+    window.fetchData = fetchData;
+    window.toggleWatchlist = toggleWatchlist;
+    window.addToWatchlist = addToWatchlist;
+    window.removeFromWatchlist = removeFromWatchlist;
+    window.openWatchlistModal = openWatchlistModal;
+    window.closeWatchlistModal = closeWatchlistModal;
+    window.clearWatchlist = clearWatchlist;
+</script>
+</body>
+</html>
